@@ -1,12 +1,14 @@
 import express from "express"
 import cors from "cors"
-import dotenv from "dotenv"
-import { sendErrorResponse , sendSuccessResponse } from "./utils/apiResponse.js" 
+
+
 import residentRoutes from "./routes/residentRoutes.js"
 import welcomeRoutes from "./routes/welcomeRoutes.js"
+import errorHandler from "./middleware/errorHandler.js"
+import notFound from "./middleware/notFound.js"
 
 
-dotenv.config()
+
 
 const app = express()
 
@@ -16,8 +18,8 @@ app.use(express.json())
 app.use("/api/residents" , residentRoutes)
 app.use("/api/welcome", welcomeRoutes)
 
-
-
+app.use(notFound)
+app.use(errorHandler)
 
 export default app
 
