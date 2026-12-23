@@ -2,6 +2,7 @@ import { sendErrorResponse , sendSuccessResponse } from "../utils/apiResponse.js
 
 export const welcome =(req,res)=>{
 
+        
     const name =  req.query.name;
 
     if(!name){
