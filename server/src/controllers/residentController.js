@@ -124,3 +124,21 @@ export const updateResident = async(req , res)=>{
 
     }
 }
+
+//Delete Resident 
+export const deleteResident = async(req ,res)=>{
+    try {
+        const residentId = req.params.id;
+        const deletedResident = await Resident.findByIdAndDelete(residentId)
+        if(!deletedResident){
+          return  sendErrorResponse(res , 404 , "Resident Not Found !")
+        }
+        return sendSuccessResponse(res , 200 , "Resident deleted successfully !" , deletedResident)
+    } catch (error) {
+      
+        if(error.name === "CastError"){
+            return sendErrorResponse(res , 400 , "Invalid mongoDB Id ")
+        }
+        return sendErrorResponse(res , 500 , error.message)
+    }
+}
