@@ -6,7 +6,7 @@ import {
 
 const MAX_FLOOR = 9;
 
-// Create getResidents controller here
+// get resident by floor 
 
 export const getResidents = async (req, res) => {
   try {
@@ -42,6 +42,29 @@ export const getResidents = async (req, res) => {
   }
 };
 
+//get resident by id 
+
+export const getResidentById = async(req,res) =>{
+    try {
+        const residentId = req.params.id
+        const residentInfo = await Resident.findById(residentId)
+
+        if(!residentInfo){
+            return sendErrorResponse(res , 404 , "User Not Found")
+        }
+
+        return sendSuccessResponse(res , 200 , "Resident found successfully " , residentInfo)
+    } catch (error) {
+        
+        if(error.name === "CastError"){
+            return sendErrorResponse(res , 400 , "Invalid mongoDB Id ")
+        }
+        return sendErrorResponse(res , 500 , error.message)
+    
+
+    }
+}
+
 
 
 //Create Resident
@@ -58,6 +81,9 @@ export const createResident= async(req,res)=>{
     } catch (error) {
         if(error.name === "ValidationError"){
             return sendErrorResponse(res , 400 , error.message)
+        }
+        if(error.code === 11000){
+            return sendErrorResponse(res , 409 , "This flat number is already registered")
         }
         return sendErrorResponse(res, 500 , error.message)
     }
