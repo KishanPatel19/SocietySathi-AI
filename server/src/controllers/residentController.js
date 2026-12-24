@@ -41,3 +41,24 @@ export const getResidents = async (req, res) => {
     return sendErrorResponse(res, 500 , error.message)
   }
 };
+
+
+
+//Create Resident
+
+export const createResident= async(req,res)=>{
+    try {
+        
+        const residentInfo = req.body;
+
+        const createdResident = await Resident.create(residentInfo)
+
+        return sendSuccessResponse(res, 201 , "Resident created successfully !" , createdResident)
+
+    } catch (error) {
+        if(error.name === "ValidationError"){
+            return sendErrorResponse(res , 400 , error.message)
+        }
+        return sendErrorResponse(res, 500 , error.message)
+    }
+}
