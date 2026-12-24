@@ -50,7 +50,7 @@ export const getResidentById = async(req,res) =>{
         const residentInfo = await Resident.findById(residentId)
 
         if(!residentInfo){
-            return sendErrorResponse(res , 404 , "User Not Found")
+            return sendErrorResponse(res , 404 , "Resident Not Found")
         }
 
         return sendSuccessResponse(res , 200 , "Resident found successfully " , residentInfo)
@@ -82,9 +82,45 @@ export const createResident= async(req,res)=>{
         if(error.name === "ValidationError"){
             return sendErrorResponse(res , 400 , error.message)
         }
-        if(error.code === 11000){
+        if(error.code === 11000){ 
             return sendErrorResponse(res , 409 , "This flat number is already registered")
         }
         return sendErrorResponse(res, 500 , error.message)
+    }
+}
+
+// Update resident 
+
+export const updateResident = async(req , res)=>{
+    try {
+        const residentId = req.params.id
+        const newInfo = req.body
+
+        const updatedResident = await Resident.findByIdAndUpdate(
+            residentId,
+            newInfo,
+            {
+                new:true,
+                runValidators:true
+            }
+        )
+
+        if(!updatedResident){
+           return sendErrorResponse(res , 404 , "Resident Not Found")
+        }
+
+      return   sendSuccessResponse(res , 200 , "Resident information updated successfully " , updatedResident)
+
+    } catch (error) {
+
+        if(error.name === "ValidationError"){
+            return sendErrorResponse(res , 400 , error.message)
+        }
+        if(error.name === "CastError"){
+            return sendErrorResponse(res , 400 , "Invalid mongoDB Id ")
+        }
+        
+        return sendErrorResponse(res , 500 , error.message)
+
     }
 }
